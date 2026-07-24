@@ -8,6 +8,7 @@ from datetime import date
 class StatusChoices(str, PyEnum):
     USER = 'User'
     OWNER = 'Owner'
+    COURIER = 'Courier'
 
 class User(Base):
     __tablename__ = 'user'

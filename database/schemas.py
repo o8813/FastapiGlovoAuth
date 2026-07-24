@@ -6,6 +6,7 @@ from datetime import date
 class StatusChoices(str, Enum):
     USER = 'User'
     OWNER = 'Owner'
+    COURIER = 'Courier'
 
 class UserLoginSchema(BaseModel):
     username: str
