@@ -75,7 +75,7 @@ async def login(schema: UserLoginSchema, db: AsyncSession = Depends(get_db)):
 
     access_token = create_access_token(scalar)
     refresh_token = create_refresh_token(scalar)
-    refresh = UserRefresh(user_id=scalar, token=refresh_token)
+    refresh = UserRefresh(user_id=scalar.id, token=refresh_token)
 
     db.add(refresh)
     await db.commit()
