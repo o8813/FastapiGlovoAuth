@@ -49,17 +49,17 @@ async def register(schema: UserInputSchema, db: AsyncSession = Depends(get_db)):
     if username_scal:
         raise HTTPException(detail='This username is already taken', status_code=status.HTTP_409_CONFLICT)
 
-    email_res = await db.execute(select(User).where(User.email==schema.email))
-    email_scal = email_res.scalar_one_or_none()
+    if schema.email:
+        email_res = await db.execute(select(User).where(User.email==schema.email))
+        email_scal = email_res.scalar_one_or_none()
+        if email_scal:
+            raise HTTPException(detail='This email is already taken', status_code=status.HTTP_409_CONFLICT)
 
-    if email_scal:
-        raise HTTPException(detail='This email is already taken', status_code=status.HTTP_409_CONFLICT)
-
-    phone_res = await db.execute(select(User).where(User.phone==schema.phone))
-    phone_scal = phone_res.scalar_one_or_none()
-
-    if phone_scal:
-        raise HTTPException(detail='This phone number is already in use', status_code=status.HTTP_409_CONFLICT)
+    if schema.phone:
+        phone_res = await db.execute(select(User).where(User.phone==schema.phone))
+        phone_scal = phone_res.scalar_one_or_none()
+        if phone_scal:
+            raise HTTPException(detail='This phone number is already in use', status_code=status.HTTP_409_CONFLICT)
 
     update_data = schema.model_dump()
     update_data['password'] = hash_password(schema.password)
