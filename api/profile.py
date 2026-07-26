@@ -76,6 +76,4 @@ async def delete(
 ):
     await db.delete(current_user)
     await db.commit()
-    return {
-        'detail': 'Account has been deleted successfully'
-    }
+    return {'detail': 'Account has been deleted successfully'}
