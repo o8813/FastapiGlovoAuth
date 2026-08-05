@@ -11,9 +11,7 @@ app.include_router(profile.router)
 admin_setup(app)
 
 origins = [
-    'http://localhost/',
-    'http://localhost:3000',
-    'http://my-cool-frontend'
+    'http://localhost:8080'
 ]
 
 app.add_middleware(
