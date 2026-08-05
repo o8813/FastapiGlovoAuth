@@ -1,7 +1,7 @@
 from fastapi import HTTPException, APIRouter, Depends, status
 from database.models import User, UserRefresh
 from database.connection import get_db
-from database.schemas import UserOutSchema, UserUpdateSchema, UserInputSchema
+from database.schemas import UserOutSchema, UserUpdateSchema
 from typing import Annotated
 from jose import jwt, JWTError
 from sqlalchemy import select
